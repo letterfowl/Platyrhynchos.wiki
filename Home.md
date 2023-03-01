@@ -18,4 +18,4 @@ Please get in touch with the current contributors!
 
 ### Documentation and testing
 
-We're currently implementing the `doctest` library as our project's default method for creating tests. You can run them using `poetry run python tests.py`. This is where you would place more advanced descriptions of your work. Although, please add docstrings.
+We're currently implementing the `doctest` library as our project's default method for creating tests. You can run them using `poetry run python tests.py`. Remember you need to first download the doctests by running `git submodule update --init --recursive` in the repo root. This is where you would place more advanced descriptions of your work. Although, please add docstrings.
