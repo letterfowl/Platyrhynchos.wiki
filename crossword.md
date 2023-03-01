@@ -4,18 +4,18 @@
 
 This class can be imported from the platyrynchos package:
 
-```python
+```py
 >>> from platyrhynchos import CrosswordImprovable
 
 ```
 
-It is a subclass of the `Crossword` class, implementing `ColRow` class to retrieve columns and rows and a default size.
+It is a subclass of the `Crossword` class, implementing `ColRow` class to retrieve columns and rows and a default size. It is used to implement the "smart" word insertion algorithm.
 
 ### `make` static method for creating new crosswords
 
-To generate the beginner one-word puzzles, you should use the static method `CrosswordImprovable.make`. Consult the docstring for the arguments.
+To generate the beginner one-word puzzles, you should use the static method `CrosswordImprovable.make`. Consult the docstring for the arguments. Note how you can print the crosswords in your console using the `print` function.
 
-```python
+```py
 >>> print(CrosswordImprovable.make("dupa", 10, 4))
 dupa::::::
 ::::::::::
@@ -25,6 +25,77 @@ dupa::::::
 >>> print(CrosswordImprovable.make("dupa", 4, 1))
 dupa
 
+>>> c = CrosswordImprovable.make("dupa", 5, 1)
+>>> print(c)
+dupa:
+
+>>> CrosswordImprovable.make("dupa", 1, 1)
+Traceback (most recent call last):
+    ...
+platyrhynchos.libs.exceptions.TooLargeException: horizontal=1 vs 1; vertical=0 vs 1
+
 ```
 
-Note how you can also print
+### `check_size`
+
+```py
+>>> c.check_size(10, 10)
+Traceback (most recent call last):
+    ...
+platyrhynchos.libs.exceptions.TooLargeException: horizontal=10 vs 5; vertical=10 vs 1
+
+```
+
+### `rotate` - rotates the crossword in place
+
+```py
+>>> c.rotate()
+>>> print(c)
+d
+u
+p
+a
+:
+
+>>> c.rotate()
+>>> print(c)
+dupa:
+
+```
+
+It swaps column and row ids and `rows_vertical` with `rows_horizontal` (while also changing the ids in them):
+
+```py
+>>> c = CrosswordImprovable({(0,1):'a'}, 2, 2, words_horizontal={'a':{(0,1)}}, crossings = {(0,1)})
+>>> c.rotate()
+>>> c.crossings
+{(1, 0)}
+>>> c.words_vertical
+{'a': {(1, 0)}}
+>>> c.words_horizontal
+{}
+
+```
+
+### `colrow` - gets colrow from crossword
+
+This funcion retrieves a ColRow object of a crossword
+What distinguishes it from a ColRow constructor is that it also checks if this ColRow actually exists in this crossword.
+
+```py
+>>> c2 = CrosswordImprovable({(0,1):'a', (2,1):'b', (4,1):'s', (1,1):'g'}, 10, 10, words_horizontal={'a':{(0,1)}}, crossings = {(0,1)})
+>>> c2.colrow(True, 0)
+Col(0, :a::::::::)
+
+>>> c2.colrow(False, 0)
+Row(0, ::::::::::)
+
+>>> c2.colrow(True, 4)
+Col(4, :s::::::::)
+
+>>> c2.colrow(True, 11)
+Traceback (most recent call last):
+    ...
+platyrhynchos.libs.exceptions.TooLargeException: horizontal=11 vs 10; vertical=0 vs 10
+
+```
