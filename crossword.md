@@ -1,6 +1,4 @@
-# Crossword representation
-
-## `CrosswordImprovable`
+# Crossword representation using `CrosswordImprovable`
 
 This class can be imported from the platyrynchos package:
 
@@ -11,7 +9,7 @@ This class can be imported from the platyrynchos package:
 
 It is a subclass of the `Crossword` class, implementing `ColRow` class to retrieve columns and rows and a default size. It is used to implement the "smart" word insertion algorithm.
 
-### `make` static method for creating new crosswords
+## `make` static method for creating new crosswords
 
 To generate the beginner one-word puzzles, you should use the static method `CrosswordImprovable.make`. Consult the docstring for the arguments. Note how you can print the crosswords in your console using the `print` function.
 
@@ -36,7 +34,7 @@ platyrhynchos.libs.exceptions.TooLargeException: horizontal=1 vs 1; vertical=0 v
 
 ```
 
-### `check_size`
+## `check_size`
 
 ```py
 >>> c.check_size(10, 10)
@@ -46,7 +44,7 @@ platyrhynchos.libs.exceptions.TooLargeException: horizontal=10 vs 5; vertical=10
 
 ```
 
-### `rotate` - rotates the crossword in place
+## `rotate` - rotates the crossword in place
 
 ```py
 >>> c.rotate()
@@ -77,7 +75,7 @@ It swaps column and row ids and `rows_vertical` with `rows_horizontal` (while al
 
 ```
 
-### `colrow` - gets colrow from crossword
+## `colrow` - gets colrow from crossword
 
 This funcion retrieves a ColRow object of a crossword
 What distinguishes it from a ColRow constructor is that it also checks if this ColRow actually exists in this crossword.
@@ -97,5 +95,66 @@ Col(4, :s::::::::)
 Traceback (most recent call last):
     ...
 platyrhynchos.libs.exceptions.TooLargeException: horizontal=11 vs 10; vertical=0 vs 10
+
+```
+
+## `add` - adding a word to the crossword
+
+This functions retrieves a given column or row and searches for the best way to insert the word into it.
+
+```py
+>>> c = CrosswordImprovable.make("dupa", 4, 4)
+>>> c.add("peja", (True, 2))
+>>> print(c)
+dupa
+::e:
+::j:
+::a:
+
+>>> c.add("ej", (False, 2))
+>>> print(c)
+dupa
+::e:
+:ej:
+::a:
+
+```
+
+If no better intersection can be found, it will inject the word in the first good region.
+
+```py
+>>> c.add("co", (False, 3))
+>>> print(c)
+dupa
+::e:
+:ej:
+coa:
+
+```
+
+## `add_letter` - adding single letters to the crossword using its coordinates
+
+```py
+>>> c = CrosswordImprovable.make("dupa", 4, 4)
+>>> c.add_letter((3,3), 'g')
+>>> print(c)
+dupa
+::::
+::::
+:::g
+
+>>> c.add_letter((3,3), 'g')
+>>> print(c)
+dupa
+::::
+::::
+:::g
+>>> c.crossings
+{(3, 3)}
+
+>>> c.add_letter((0,0), 'g')
+Traceback (most recent call last):
+    ...
+platyrhynchos.libs.exceptions.UninsertableException: This field is already occupied (coord=(0, 0); new=g; old=d)
 
 ```
