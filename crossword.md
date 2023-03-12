@@ -130,6 +130,20 @@ dupa
 :ej:
 coa:
 
+>>> c.add("uxeo", (True, 1))
+>>> print(c)
+dupa
+:xe:
+:ej:
+coa:
+
+>>> c.add("ejo", (False, 2))
+>>> print(c)
+dupa
+:xe:
+:ejo
+coa:
+
 ```
 
 ## `add_letter` - adding single letters to the crossword using its coordinates
