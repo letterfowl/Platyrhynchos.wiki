@@ -30,7 +30,7 @@ dupa:
 >>> CrosswordImprovable.make("dupa", 1, 1)
 Traceback (most recent call last):
     ...
-platyrhynchos.exceptions.TooLargeException: horizontal=1 vs 1; vertical=0 vs 1
+platyrhynchos.commons.exceptions.TooLargeException: horizontal=1 vs 1; vertical=0 vs 1
 
 ```
 
@@ -40,7 +40,7 @@ platyrhynchos.exceptions.TooLargeException: horizontal=1 vs 1; vertical=0 vs 1
 >>> c.check_size(10, 10)
 Traceback (most recent call last):
     ...
-platyrhynchos.exceptions.TooLargeException: horizontal=10 vs 5; vertical=10 vs 1
+platyrhynchos.commons.exceptions.TooLargeException: horizontal=10 vs 5; vertical=10 vs 1
 
 ```
 
@@ -94,7 +94,7 @@ Col(4, :s::::::::)
 >>> c2.colrow(True, 11)
 Traceback (most recent call last):
     ...
-platyrhynchos.exceptions.TooLargeException: horizontal=11 vs 10; vertical=0 vs 10
+platyrhynchos.commons.exceptions.TooLargeException: horizontal=11 vs 10; vertical=0 vs 10
 
 ```
 
@@ -169,6 +169,6 @@ dupa
 >>> c.add_letter((0,0), 'g')
 Traceback (most recent call last):
     ...
-platyrhynchos.exceptions.UninsertableException: This field is already occupied (coord=(0, 0); new=g; old=d)
+platyrhynchos.commons.exceptions.UninsertableException: This field is already occupied (coord=(0, 0); new=g; old=d)
 
 ```
