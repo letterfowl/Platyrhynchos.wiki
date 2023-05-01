@@ -2,7 +2,7 @@
 
 ## `CrosswordImprovable`
 
-This class can be imported from the platyrynchos package:
+This class can be imported from the platyrhynchos package:
 
 ```python
 >>> from platyrhynchos import CrosswordImprovable
