@@ -27,9 +27,16 @@ Below, you can find a legend for the symbols:
 - `cruciverbalist` - word sets, ColRow selection and word difficulty
   - `base.py` - Abstract class with some predefined behaviors
   - `en_simple.py` - Words from <https://cryptics.georgeho.org/>, simple length based optimization
-- `producer` 🤔 - Implements different generators and optimizers
+- `director` 🤔 - Implements different generators and optimizers
+- `exclusive` - functions and classes specific to the runtime
+  - `cpython.py` - CPython specific functions
+  - `pyodide.py` - Pyodide specific functions
 - `scripts.py` 🧰 - scripts that can be run using `poetry` run ...` (more on them [here](#using-poetry))
 - `visualize.py` 💀 - visualization in LaTeX
+
+### Web app
+
+The `app` folder contains the webpack project for the web app. It relies on copying Poetry build from `dist` to `app/dist`. JavaScript functions written there are imported in `platrynchos/exclusive/pyodide.py` and are responsible for allowing the usage of non-python libraries when running in the browser.
 
 ### Tests and docs
 
