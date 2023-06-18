@@ -30,7 +30,7 @@ dupa:
 >>> CrosswordImprovable.make("dupa", 1, 1)
 Traceback (most recent call last):
     ...
-platyrhynchos.commons.exceptions.TooLargeException: horizontal=1 vs 1; vertical=0 vs 1
+platyrhynchos.commons.exceptions.TooLargeException: h=2 vs max_h=1; v=0 vs max_v=1
 
 ```
 
@@ -40,7 +40,7 @@ platyrhynchos.commons.exceptions.TooLargeException: horizontal=1 vs 1; vertical=
 >>> c.check_size(10, 10)
 Traceback (most recent call last):
     ...
-platyrhynchos.commons.exceptions.TooLargeException: horizontal=10 vs 5; vertical=10 vs 1
+platyrhynchos.commons.exceptions.TooLargeException: h=10 vs max_h=5; v=10 vs max_v=1
 
 ```
 
@@ -94,7 +94,7 @@ Col(4, :s::::::::)
 >>> c2.colrow(True, 11)
 Traceback (most recent call last):
     ...
-platyrhynchos.commons.exceptions.TooLargeException: horizontal=11 vs 10; vertical=0 vs 10
+platyrhynchos.commons.exceptions.TooLargeException: h=11 vs max_h=10; v=0 vs max_v=10
 
 ```
 
